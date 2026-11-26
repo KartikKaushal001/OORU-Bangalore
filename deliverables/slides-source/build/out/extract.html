@@ -1,0 +1,50 @@
+<!doctype html><meta charset="utf-8"><body><script>
+// Reads each rendered slide and records every painted box and every line of text with its exact position and style.
+const hex = c => { const m = (c || '').match(/rgba?\(([^)]+)\)/); if (!m) return null; const p = m[1].split(',').map(parseFloat); if (p.length > 3 && p[3] === 0) return null; return p.slice(0, 3).map(v => Math.round(v).toString(16).padStart(2, '0')).join('').toUpperCase(); };
+const TEXT = new Set(['P', 'H1', 'H3', 'TD', 'TH']);
+async function slide(i) {
+  const f = document.createElement('iframe'); f.style.cssText = 'width:1920px;height:1080px;border:0'; f.src = 'slide_' + i + '.html';
+  document.body.appendChild(f); await new Promise(r => f.onload = r);
+  const d = f.contentDocument, w = f.contentWindow; await d.fonts.ready; await new Promise(r => setTimeout(r, 900));
+  const sec = d.querySelector('section'), o = sec.getBoundingClientRect();
+  const shapes = [], texts = [];
+  for (const el of sec.querySelectorAll('*')) {
+    if (el.closest('aside')) continue;
+    const cs = w.getComputedStyle(el), r = el.getBoundingClientRect();
+    if (!r.width || !r.height) continue;
+    if (['DIV', 'TR'].includes(el.tagName)) {
+      const fill = hex(cs.backgroundColor), bw = parseFloat(cs.borderTopWidth) || 0, line = bw ? hex(cs.borderTopColor) : null;
+      if (fill || line) shapes.push({ x: r.left - o.left, y: r.top - o.top, w: r.width, h: r.height, fill, line, lw: bw, radius: parseFloat(cs.borderTopLeftRadius) || 0 });
+      if (el.tagName === 'TR') { const cell = el.querySelector('td,th'); const cc = w.getComputedStyle(cell); const b = parseFloat(cc.borderBottomWidth) || 0;
+        if (b) shapes.push({ x: r.left - o.left, y: r.bottom - o.top - b, w: r.width, h: b, fill: hex(cc.borderBottomColor), line: null, lw: 0, radius: 0 }); }
+    }
+    if (TEXT.has(el.tagName)) {
+      const pl = parseFloat(cs.paddingLeft) || 0, pr = parseFloat(cs.paddingRight) || 0, pt = parseFloat(cs.paddingTop) || 0;
+      const size = parseFloat(cs.fontSize); let lh = parseFloat(cs.lineHeight); if (!lh) lh = size * 1.2;
+      const lines = []; let cur = null, top = -1e9, minL = 1e9, maxW = 0, lineL = 0, lineR = 0;
+      const tw = d.createTreeWalker(el, NodeFilter.SHOW_TEXT);
+      for (let n = tw.nextNode(); n; n = tw.nextNode()) {
+        const ps = w.getComputedStyle(n.parentElement);
+        const style = { bold: parseInt(ps.fontWeight) >= 600, color: hex(ps.color), font: ps.fontFamily.split(',')[0].replace(/["']/g, '').trim(), size: parseFloat(ps.fontSize), italic: ps.fontStyle === 'italic', ls: parseFloat(ps.letterSpacing) || 0 };
+        const re = /[^\s-]+-?|-+|\s+/g; let m;
+        while ((m = re.exec(n.nodeValue))) {
+          const tok = m[0];
+          if (!tok.trim()) { if (cur && cur.length) cur.push({ ...style, text: ' ' }); continue; }
+          const rg = d.createRange(); rg.setStart(n, m.index); rg.setEnd(n, m.index + tok.length);
+          const rr = rg.getClientRects()[0]; if (!rr) continue;
+          if (rr.top > top + lh * 0.5) { cur = []; lines.push(cur); top = rr.top; lineL = rr.left; lineR = rr.right; } lineL = Math.min(lineL, rr.left); lineR = Math.max(lineR, rg.getClientRects()[rg.getClientRects().length - 1].right); minL = Math.min(minL, lineL); maxW = Math.max(maxW, lineR - lineL);
+          cur.push({ ...style, text: tok });
+        }
+      }
+      const clean = lines.map(l => { while (l.length && l[l.length - 1].text === ' ') l.pop(); const out = []; for (const t of l) { const p = out[out.length - 1]; if (p && p.bold === t.bold && p.color === t.color && p.font === t.font && p.size === t.size && p.italic === t.italic && p.ls === t.ls) p.text += t.text; else out.push({ ...t }); } return out; }).filter(l => l.length);
+      if (clean.length) { let bx = r.left - o.left + pl, bw = r.width - pl - pr, al = cs.textAlign === 'right' ? 'right' : (cs.textAlign === 'center' ? 'center' : 'left');
+        if (maxW > bw + 0.5) { bx = minL - o.left; bw = maxW; al = 'left'; }  // text wider than its box: anchor it where the browser drew it
+        texts.push({ tag: el.tagName, x: bx, y: r.top - o.top + pt, w: bw, lh, size, align: al, lines: clean }); }
+    }
+  }
+  f.remove();
+  return { bg: hex(w.getComputedStyle(sec).backgroundColor), shapes, texts, notes: (sec.querySelector('aside') || {}).textContent || '' };
+}
+(async () => { const out = []; for (const i of [1, 2, 3]) out.push(await slide(i));
+  const pre = document.createElement('pre'); pre.id = 'r'; pre.textContent = 'B64START' + btoa(unescape(encodeURIComponent(JSON.stringify(out)))) + 'B64END'; document.body.appendChild(pre); })();
+</script>

@@ -1,0 +1,26 @@
+{
+  "name": "ooru-growth-center",
+  "version": "1.0.0",
+  "description": "OORU '27 Growth Center — attendee-growth command center (RISA Growth APM Assignment, Challenge A) by Kartik Kaushal",
+  "author": "Kartik Kaushal",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "build": "vite build",
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js",
+    "dev:web": "vite",
+    "reset": "node server/index.js --reset-only",
+    "test": "node server/selftest.js"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "vite": "^6.0.0"
+  }
+}

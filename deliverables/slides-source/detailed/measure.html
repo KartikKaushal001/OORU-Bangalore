@@ -1,0 +1,15 @@
+<!doctype html><meta charset="utf-8"><body><script>
+// Reports, for each page, how far its content runs relative to the 1080px page and whether anything spills sideways.
+(async () => {
+  const f = document.createElement('iframe'); f.style.cssText = 'width:1920px;height:3240px;border:0'; f.src = 'OORU27_detailed.html';
+  document.body.appendChild(f); await new Promise(r => f.onload = r); await f.contentDocument.fonts.ready; await new Promise(r => setTimeout(r, 1200));
+  const out = [];
+  [...f.contentDocument.querySelectorAll('.page')].forEach((pg, i) => {
+    const b = pg.getBoundingClientRect(); let maxB = 0, who = '', spill = 0;
+    pg.querySelectorAll('.body *').forEach(e => { const r = e.getBoundingClientRect(); if (r.height > 0 && r.bottom - b.top > maxB) { maxB = r.bottom - b.top; who = e.tagName + '.' + e.className; } });
+    pg.querySelectorAll('.col').forEach(c => { spill = Math.max(spill, c.scrollWidth - c.clientWidth); });
+    out.push('page ' + (i + 1) + ': content bottom ' + Math.round(maxB) + ' of 1080 (' + who + '); widest column spill ' + spill + 'px; page height ' + Math.round(b.height));
+  });
+  const pre = document.createElement('pre'); pre.textContent = out.join(' || '); document.body.appendChild(pre);
+})();
+</script>

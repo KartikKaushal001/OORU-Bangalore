@@ -1,0 +1,342 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>OORU ’27 Attendee Growth Strategy — Kartik Kaushal</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400..800&family=Inter:wght@400..700&display=swap">
+<style>
+@page { size: 1920px 1080px; margin: 0; }
+:root { --ivory:#F5F1E8; --ink:#26332F; --forest:#426F5B; --sage:#E2EBCB; --terra:#C77755; --terra-t:#A35537; --sand:#F2E6D1; --rose:#F2DEDA; --brick:#AD5B50; --ochre:#7D5A1B; --card:#FBF8F1; --line:#DCD2BC; --muted:#55605B; }
+* { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+html, body { margin: 0; background: var(--ivory); }
+body { font: 15.5px/1.38 'Inter', Arial, sans-serif; color: var(--ink); }
+.page { width: 1920px; height: 1080px; display: grid; grid-template-columns: 134px minmax(0, 1fr); grid-template-rows: 1080px; overflow: hidden; page-break-after: always; break-after: page; background: var(--ivory); }
+.page:last-of-type { page-break-after: auto; break-after: auto; }
+h1, h2, h3, p { margin: 0; }
+
+/* left rail */
+.rail { background: var(--ink); color: #DDE3D3; display: flex; flex-direction: column; align-items: center; padding: 18px 10px 16px; gap: 14px; }
+.logo { width: 96px; border-radius: 14px; background: var(--sage); color: var(--ink); text-align: center; padding: 10px 4px 9px; }
+.logo b { display: block; font: 800 25px/1 'Sora', sans-serif; letter-spacing: -1px; }
+.logo span { display: block; font: 700 9.5px/1 'Inter', sans-serif; letter-spacing: .6px; margin-top: 5px; white-space: nowrap; }
+.rail h3 { font: 700 15px/1.2 'Sora', sans-serif; color: #fff; text-align: center; margin-top: 4px; }
+.rnav { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 9px 4px; border-radius: 12px; width: 108px; color: #9FAA9F; text-align: center; font: 600 12.5px/1.25 'Inter', sans-serif; }
+.rnav svg { width: 34px; height: 34px; }
+.rnav.on { background: #3B4B45; color: #fff; }
+.rnav.on svg { color: var(--sage); }
+.rail .who { margin-top: auto; text-align: center; font: 600 12px/1.4 'Inter', sans-serif; color: #fff; }
+.rail .who span { display: block; font-weight: 400; color: #A9B3A8; }
+
+/* main */
+.main { display: flex; flex-direction: column; min-width: 0; min-height: 0; overflow: hidden; }
+.band { background: var(--sage); display: flex; align-items: center; gap: 20px; padding: 0 26px; height: 66px; border-bottom: 2px dashed var(--forest); }
+.band h1 { font: 700 30px/1.1 'Sora', sans-serif; letter-spacing: -.8px; flex: 1; text-align: center; }
+.band .q { font: italic 600 15px 'Inter', sans-serif; color: var(--forest); white-space: nowrap; }
+.body { flex: 1; padding: 14px 22px 10px; display: flex; flex-direction: column; gap: 10px; min-height: 0; }
+.cols { display: grid; gap: 18px; }
+.col { display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.pill { align-self: center; font: 700 17.5px/1 'Sora', sans-serif; background: var(--ink); color: var(--ivory); border-radius: 6px; padding: 7px 18px; letter-spacing: -.2px; }
+.pill.s { background: var(--forest); }
+.box { border: 1.6px dashed #8FA597; border-radius: 14px; padding: 10px 14px; background: var(--card); }
+.irow { display: grid; grid-template-columns: 34px 1fr; gap: 10px; align-items: start; padding: 4px 0; }
+.irow svg { width: 30px; height: 30px; color: var(--forest); }
+.src { font-size: 12.5px; color: var(--muted); text-align: center; }
+p.t { font-size: 15.5px; }
+ul { margin: 0; padding-left: 18px; } li { margin: 3px 0; }
+b.g { color: var(--forest); } b.o { color: var(--terra-t); } .o { color: var(--terra-t); } .g { color: var(--forest); }
+
+table { border-collapse: collapse; width: 100%; font-size: 14.5px; line-height: 1.32; }
+th { background: var(--ink); color: var(--ivory); font-weight: 700; padding: 6px 8px; border: 1px solid var(--ink); text-align: center; font-size: 14px; }
+td { padding: 5px 8px; border: 1px solid var(--line); vertical-align: middle; background: var(--card); }
+td.n { text-align: center; font-variant-numeric: tabular-nums; white-space: nowrap; }
+td.k { background: #EFE9DB; font-weight: 700; }
+tr.tot td { background: var(--sage); font-weight: 700; }
+tr.str td { background: var(--sand); font-weight: 700; }
+tr.dd td { background: #EDF2DE; } tr.dd td.k { background: var(--sage); }
+.note { font-size: 12.8px; color: var(--muted); }
+.note b { color: var(--ink); }
+
+/* funnel boxes */
+.funnel { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0 26px; position: relative; }
+.fb { border: 1.6px solid var(--ink); border-radius: 4px; background: var(--card); text-align: center; position: relative; }
+.fb h4 { margin: 0; background: var(--ink); color: var(--ivory); font: 700 14.5px/1 'Inter', sans-serif; padding: 7px 4px; }
+.fb .b { font: 700 31px/1.15 'Sora', sans-serif; letter-spacing: -1px; padding-top: 4px; }
+.fb .s { font: 700 19px/1.1 'Sora', sans-serif; color: var(--terra-t); }
+.fb small { display: block; font-size: 12.5px; color: var(--muted); padding: 2px 4px 6px; }
+.fb.hero { background: var(--sage); border-color: var(--forest); } .fb.hero h4 { background: var(--forest); }
+.fb + .fb::before { content: "›"; position: absolute; left: -20px; top: 50%; transform: translateY(-50%); font: 700 28px/1 'Sora', sans-serif; color: var(--forest); }
+.fb.nosep::before { content: ""; }
+.lgd { display: flex; gap: 14px; justify-content: center; font-size: 12.8px; color: var(--muted); }
+.lgd i { display: inline-block; width: 11px; height: 11px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+
+/* rating bars, gantt, spend */
+.rb { display: inline-flex; gap: 2px; vertical-align: middle; } td.n .rb { padding: 0; } .rb i { width: 11px; height: 16px; background: #D9D2C0; display: block; } .rb i.f { background: var(--forest); }
+.gantt { display: grid; grid-template-columns: 96px repeat(13, 1fr) 1.6fr; gap: 3px; align-items: center; font-size: 12.5px; }
+.gantt .h { text-align: center; font-weight: 700; color: var(--muted); } .gantt .l { font-weight: 600; font-size: 13.5px; }
+.gantt .c { height: 17px; background: #E7E0CF; border-radius: 2px; } .gantt .c.on { background: var(--forest); } .gantt .c.lean { background: #8FAE9C; } .gantt .c.gate { background: var(--terra); } .gantt .c.fest { background: var(--ink); } .gantt .c.mark { outline: 2.5px dashed var(--ink); outline-offset: 1px; }
+.spend { display: flex; height: 30px; border-radius: 4px; overflow: hidden; font: 700 13px/30px 'Inter', sans-serif; color: #fff; text-align: center; }
+.spend div { white-space: nowrap; overflow: hidden; }
+.calls p { margin: 4px 0; }
+
+/* slide 3 */
+td.sc { background: var(--sage); color: #2F5544; } td.ch { background: var(--sand); color: #6A4B14; } td.st { background: var(--rose); color: #8F4338; }
+th.sc { background: var(--forest); border-color: var(--forest); } th.ch { background: #8A6520; border-color: #8A6520; } th.st { background: var(--brick); border-color: var(--brick); }
+.loop { display: grid; grid-template-columns: 38px 1fr; gap: 8px 12px; align-items: center; }
+.loop .d { width: 36px; height: 36px; border-radius: 50%; background: var(--forest); color: #fff; display: grid; place-items: center; font: 700 16px 'Sora', sans-serif; }
+.shot { border: 1.6px solid var(--forest); border-radius: 10px; overflow: hidden; background: #fff; }
+.shot img { display: block; width: 100%; }
+.foot { font-size: 12.5px; color: var(--muted); text-align: center; }
+</style>
+</head>
+<body>
+
+<!-- ============ SLIDE 1 ============ -->
+<section class="page">
+  <aside class="rail">
+    <div class="logo"><b>OORU</b><span>BENGALURU ’27</span></div>
+    <h3>Table of<br>contents</h3>
+    <div class="rnav on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></svg>How High Can We Aim?</div>
+    <div class="rnav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 3v18M7 21h10M5 7h14M5 7l-3 7a3.5 3.5 0 0 0 6 0zM19 7l-3 7a3.5 3.5 0 0 0 6 0z"/></svg>Where to Bet?</div>
+    <div class="rnav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 16a8 8 0 1 1 16 0M12 16l4-6"/></svg>What’s Working?</div>
+    <div class="rnav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></svg>Growth Center</div>
+    <div class="who">Kartik Kaushal<span>Challenge A<br>Attendee growth</span></div>
+  </aside>
+  <div class="main">
+    <div class="band"><h1>“How high can we aim? 18,713 people at the gate is the base, 23,070 the venue’s ceiling”</h1><span class="q">— Kartik Kaushal</span></div>
+    <div class="body">
+      <div class="cols" style="grid-template-columns: 640px 1fr; flex: 1; min-height: 0;">
+        <div class="col">
+          <div class="pill">Why Bengaluru for a city-wide fest?</div>
+          <div class="box">
+            <div class="irow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><path d="M3 10l9-5 9 5-9 5zM7 12.5V17c2.5 2 7.500 2 10 0v-4.500M21 10v6"/></svg><p><b>Student density:</b> 1,106 colleges in Bengaluru Urban, the most of any Indian district [1]. Our 40 partner campuses hold about 2.5 lakh students.</p></div>
+            <div class="irow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M9 18V6l10-2v12M9 18a3 3 0 1 1-3-3 3 3 0 0 1 3 3zM19 16a3 3 0 1 1-3-3 3 3 0 0 1 3 3z"/></svg><p><b>Proven appetite:</b> BMSCE Utsav reports ~40,000 footfall and IIMB Unmaad 35,000+ [2], so 30,000 day passes is ambitious, not fantasy.</p></div>
+            <div class="irow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8 21l2-4M16 21l-2-4M9 14h.01M15 14h.01"/></svg><p><b>Reachable:</b> 104 km of metro carrying about 9 lakh riders a day [3] puts most partner campuses within one ride of the venue.</p></div>
+            <div class="irow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 3l8 3v6c0 4.500-3.500 8-8 9-4.500-1-8-4.500-8-9V6zM9 12l2 2 4-4"/></svg><p><b>Capacity is the hard limit:</b> since the June 2025 stadium crush, police approve crowds on audited venue capacity [4], so we plan passes per day.</p></div>
+            <p class="src">[1] AISHE 2021-22 · [2] BMSCE Utsav report, Unmaad (self-reported) · [3] Namma Metro, Apr 2026 · [4] Karnataka police SOP, June 2025</p>
+          </div>
+          <div class="pill">Our fest: OORU ’27</div>
+          <p class="t">26–28 Feb 2027. <b>Five reasons to come, not one:</b> an inter-college <b>Talent League</b> in 8 art forms (Bharatanatyam to beatboxing, rap, stand-up, bands), a <b>Prize Pool</b> for the best crews, a <b>Carnival</b> by day, a <b>Creator Relay</b> on every campus, and a student-voted <b>headliner</b> to close Day 3.</p>
+          <div class="pill">What CampusFest ’25 data tells us</div>
+          <table>
+            <tr><th style="width:44%">How people were brought in</th><th>Registered</th><th>Showed up</th><th>Cost per attendee</th></tr>
+            <tr><td class="k">People: college partners, referrals, ambassadors, community groups, search</td><td class="n">1,770</td><td class="n"><b class="g">1,410 (80%)</b></td><td class="n"><b class="g">₹87</b></td></tr>
+            <tr><td class="k">Broadcast: paid social, creator posts</td><td class="n">1,030</td><td class="n"><b class="o">515 (50%)</b></td><td class="n"><b class="o">₹295</b></td></tr>
+          </table>
+          <p class="note">2,800 registered, 1,925 attended (<b>68.75%</b>); with 125 walk-ins, <b>2,050</b> unique visitors for ₹2.74L (₹134 each). Only confirmed passes turned up (77% of them). Reminder emails changed nothing: 69.0% vs 68.7%. Broadcast took 55% of spend for 27% of attendees. Historical data, de-duplicated.</p>
+          <div class="box" style="flex: 1;">
+            <p style="font: 700 16.5px 'Sora', sans-serif; text-align: center; margin-bottom: 4px;">Why believe 18,713?</p>
+            <ul>
+              <li><b>Same physics as history.</b> Show rate 71.6% against 68.75% in CampusFest; the gain is from mix: 71% of registrations come through people (host campus, League, Prize Pool, Relay) against 63% there.</li>
+              <li><b>Capacity fits.</b> 18,713 people make 30,551 check-ins, 83% of 37,000 places.</li>
+              <li><b>Cost is in line.</b> ₹123 per attendee before artist fee, arena and prizes, against ₹134 historically.</li>
+              <li><b>Stress-tested floor.</b> Headliner gate fails → 15,663. Every show rate 5 points lower → 17,406. Relay shows up like creator posts (50%) → 17,839. All three → about 14,000.</li>
+            </ul>
+          </div>
+        </div>
+        <div class="col">
+          <div class="pill">Who comes, and why: base-case funnel by audience</div>
+          <table>
+            <tr><th style="width:17%">Audience</th><th style="width:27%">Why prioritise them</th><th>Addressable</th><th>Reach</th><th>Registered</th><th>Reach→reg</th><th>Show rate</th><th>Attendees</th><th style="width:15%">Main route</th></tr>
+            <tr><td class="k">Host college students</td><td>Already on site: the floor of the fest</td><td class="n">10,000</td><td class="n">9,500</td><td class="n">6,000</td><td class="n">63%</td><td class="n">80%</td><td class="n"><b>4,800</b></td><td>Campus comms</td></tr>
+            <tr><td class="k">Competition participants</td><td>They must turn up to perform, and they bring a crowd</td><td class="n">12,400</td><td class="n">6,500</td><td class="n">2,500</td><td class="n">38%</td><td class="n">86%</td><td class="n"><b>2,160</b></td><td>Talent League, Prize Pool</td></tr>
+            <tr><td class="k">Societies and supporters</td><td>Come for a friend or a team: 83–86% show in CampusFest</td><td class="n">30,000</td><td class="n">20,000</td><td class="n">4,800</td><td class="n">24%</td><td class="n">83%</td><td class="n"><b>3,975</b></td><td>Talent League, Prize Pool</td></tr>
+            <tr><td class="k">Other-college students</td><td>The largest pool; reached by their own campus creators</td><td class="n">2,05,240</td><td class="n">95,240</td><td class="n">6,340</td><td class="n">6.7%</td><td class="n">67%</td><td class="n"><b>4,228</b></td><td>Creator Relay</td></tr>
+            <tr><td class="k">General youth audience</td><td>Headliner pull that fills Day 3; weakest show rate, so gated</td><td class="n">8,00,000</td><td class="n">3,30,000</td><td class="n">6,500</td><td class="n">2.0%</td><td class="n">55%</td><td class="n"><b>3,550</b></td><td>Headliner, Carnival</td></tr>
+            <tr class="tot"><td>Base case total</td><td>Each person sits in one audience: no double counting</td><td class="n">10.6 lakh</td><td class="n">4,61,240</td><td class="n">26,140</td><td class="n">5.7%</td><td class="n">71.6%</td><td class="n">18,713</td><td>₹54.1L budget</td></tr>
+            <tr class="str"><td>Stretch case</td><td>25,209 turn up (75.0%); the venue admits 23,070</td><td class="n">n/a</td><td class="n">5,60,000</td><td class="n">33,620</td><td class="n">6.0%</td><td class="n">68.6%</td><td class="n">23,070</td><td>₹62L budget</td></tr>
+          </table>
+          <p class="note">Reach is unique people: campaign reach sums to 5.97 lakh because one student can see two campaigns, so unique reach is taken as 77% of that (assumed). Stretch needs 55 campuses (5.6 lakh reach, asserted), a 75% turn-up and day-pass caps with a waitlist. Reach-to-registration rates are assumptions to test in week 1.</p>
+          <div class="pill">The funnel: <span style="color:#fff">Base</span> vs <span style="color:#F0B79D">Stretch</span></div>
+          <div class="funnel">
+            <div class="fb"><h4>Unique reach</h4><div class="b">4,61,240</div><div class="s">5,60,000</div><small>people who see a campaign</small></div>
+            <div class="fb"><h4>Registered</h4><div class="b">26,140</div><div class="s">33,620</div><small>5.7% · 6.0% of reach</small></div>
+            <div class="fb"><h4>Turn up</h4><div class="b">18,713</div><div class="s">25,209</div><small>71.6% · 75.0% show</small></div>
+            <div class="fb hero"><h4>Admitted (unique)</h4><div class="b">18,713</div><div class="s">23,070</div><small>the attendee target</small></div>
+            <div class="fb nosep"><h4>Day check-ins</h4><div class="b">30,551</div><div class="s">37,000</div><small>83% · 100% of 37,000 places</small></div>
+            <div class="fb nosep"><h4>Cost per attendee</h4><div class="b">₹289</div><div class="s">₹269</div><small>₹207 per registration</small></div>
+          </div>
+          <div class="cols" style="grid-template-columns: 1.12fr .9fr 1fr; flex: 1; min-height: 0;">
+            <div class="col" style="gap: 4px;">
+              <p style="font: 700 15px 'Sora', sans-serif; text-align:center">Check-ins by day against the venue cap</p>
+              <svg viewBox="0 0 420 208" width="100%" role="img" aria-label="Check-ins by day: base 8,195, 10,277 and 12,079; stretch demand 10,737, 13,485 and 16,209; caps 10,000, 12,000 and 15,000">
+                <g font-family="Inter, Arial" font-size="11.5" fill="#55605B">
+                  <line x1="44" y1="176" x2="412" y2="176" stroke="#26332F"/>
+                  <g stroke="#E0D8C5"><line x1="44" y1="136" x2="412" y2="136"/><line x1="44" y1="96" x2="412" y2="96"/><line x1="44" y1="56" x2="412" y2="56"/><line x1="44" y1="16" x2="412" y2="16"/></g>
+                  <text x="38" y="180" text-anchor="end">0</text><text x="38" y="140" text-anchor="end">5k</text><text x="38" y="100" text-anchor="end">10k</text><text x="38" y="60" text-anchor="end">15k</text><text x="38" y="20" text-anchor="end">20k</text>
+                  <!-- scale: 8 px per 1,000 -->
+                  <rect x="70" y="110.400" width="34" height="65.600" fill="#426F5B"/><rect x="108" y="90.100" width="34" height="85.900" fill="#C77755"/>
+                  <rect x="190" y="93.800" width="34" height="82.200" fill="#426F5B"/><rect x="228" y="68.100" width="34" height="107.900" fill="#C77755"/>
+                  <rect x="310" y="79.400" width="34" height="96.600" fill="#426F5B"/><rect x="348" y="46.300" width="34" height="129.700" fill="#C77755"/>
+                  <g stroke="#26332F" stroke-width="2.500" stroke-dasharray="6 4"><line x1="60" y1="96" x2="152" y2="96"/><line x1="180" y1="80" x2="272" y2="80"/><line x1="300" y1="56" x2="392" y2="56"/></g>
+                  <g font-weight="700" fill="#F5F1E8" text-anchor="middle" font-size="10.500"><text x="87" y="126">8,195</text><text x="207" y="110">10,277</text><text x="327" y="96">12,079</text></g><g font-weight="700" fill="#A35537" text-anchor="middle"><text x="125" y="85">10,737</text><text x="245" y="63">13,485</text><text x="365" y="41">16,209</text></g>
+                  <g text-anchor="middle" font-weight="600" fill="#26332F" font-size="12.500"><text x="106" y="193">Day 1 · cap 10,000</text><text x="226" y="193">Day 2 · cap 12,000</text><text x="346" y="193">Day 3 · cap 15,000</text></g>
+                </g>
+              </svg>
+              <div class="lgd"><span><i style="background:#426F5B"></i>Base check-ins</span><span><i style="background:#C77755"></i>Stretch demand</span><span><i style="background:#26332F; height:3px; vertical-align: 3px"></i>Venue cap</span></div>
+            </div>
+            <div class="col" style="gap: 4px;">
+              <p style="font: 700 15px 'Sora', sans-serif; text-align:center">Cost to acquire, base case</p>
+              <table style="font-size: 13.5px;">
+                <tr><th style="width:46%">Route</th><th>₹ per sign-up</th><th>₹ per attendee</th></tr>
+                <tr><td class="k">Host, always-on</td><td class="n">₹62</td><td class="n">₹75</td></tr>
+                <tr><td class="k">Creator Relay</td><td class="n">₹74</td><td class="n">₹107</td></tr>
+                <tr><td class="k">Talent League</td><td class="n">₹153</td><td class="n">₹182</td></tr>
+                <tr><td class="k">Carnival</td><td class="n">₹267</td><td class="n">₹471</td></tr>
+                <tr><td class="k">Prize Pool</td><td class="n">₹607</td><td class="n">₹722</td></tr>
+                <tr><td class="k">Headliner</td><td class="n">₹417</td><td class="n">₹820</td></tr>
+                <tr class="tot"><td>All routes</td><td class="n">₹207</td><td class="n">₹289</td></tr>
+              </table>
+            </div>
+            <div class="col" style="gap: 4px;">
+              <p style="font: 700 15px 'Sora', sans-serif; text-align:center">Key assumptions (to test)</p>
+              <table style="font-size: 13.5px;">
+                <tr><td class="k" style="width:34%">Window</td><td>30 Nov ’26 → fest 26 Feb ’27, 13 weeks</td></tr>
+                <tr><td class="k">Venue caps</td><td>10,000 / 12,000 / 15,000 passes a day, at 1.5 people per sq m</td></tr>
+                <tr><td class="k">Days attended</td><td>1.63 per person (CampusFest: 1.35 over two days)</td></tr>
+                <tr><td class="k">Budget</td><td>₹54.1L base, ₹62L stretch; the brief sets none</td></tr>
+                <tr><td class="k">Headliner</td><td>₹25L = ₹18L fee + ₹5L arena + ₹2L promotion</td></tr>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+      <p class="foot">Evidence key: CampusFest ’25 figures are historical data from the supplied dataset · numbered facts are external research (sources in the README) · audience sizes, conversion rates, budgets and venue caps are planning assumptions · attendee numbers are forecasts.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 2 ============ -->
+<section class="page">
+  <aside class="rail">
+    <div class="logo"><b>OORU</b><span>BENGALURU ’27</span></div>
+    <h3>Table of<br>contents</h3>
+    <div class="rnav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></svg>How High Can We Aim?</div>
+    <div class="rnav on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 3v18M7 21h10M5 7h14M5 7l-3 7a3.5 3.5 0 0 0 6 0zM19 7l-3 7a3.5 3.5 0 0 0 6 0z"/></svg>Where to Bet?</div>
+    <div class="rnav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 16a8 8 0 1 1 16 0M12 16l4-6"/></svg>What’s Working?</div>
+    <div class="rnav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></svg>Growth Center</div>
+    <div class="who">Kartik Kaushal<span>Challenge A<br>Attendee growth</span></div>
+  </aside>
+  <div class="main">
+    <div class="band"><h1>“Bet on people who bring people: five plays, two we double down on”</h1><span class="q">Where will we place our bets?</span></div>
+    <div class="body">
+      <div class="pill">Five bets, ranked by weighted score</div>
+      <table>
+        <tr><th style="width:13%">Rank and bet</th><th style="width:33%">Concept, and why it could work</th><th style="width:10%">Attendees<br>base · stretch</th><th style="width:17%">Budget · team · timeline</th><th style="width:21%">How we test it · KPIs we watch</th><th style="width:6%">Score<br>/5</th></tr>
+        <tr class="dd"><td class="k"><span style="font: 800 21px 'Sora'">#1</span> <b class="g">DOUBLE DOWN</b><br>Bangalore Campus Talent League</td><td>Online and offline auditions in 8 art forms across 40 campuses, qualifiers at 12 hub campuses, finals at the fest. Every qualifying act is asked to bring a registered supporter group. <b class="g">Why it works:</b> college-led sign-ups showed up at 86% in CampusFest, the best of any route.</td><td class="n"><b>4,957</b><br><span class="o"><b>6,885</b></span></td><td>₹9.0L (₹182 a head) · 1 owner + 12 hub leads · weeks 2–13</td><td>Pilot 2 campuses in week 2. KPIs: campuses with 25+ entries by week 4, supporters per act ≥ 8, confirm rate ≥ 85%</td><td class="n"><span style="font: 800 22px 'Sora'">4.40</span></td></tr>
+        <tr class="dd"><td class="k"><span style="font: 800 21px 'Sora'">#2</span> <b class="g">DOUBLE DOWN</b><br>Campus Creator Relay</td><td>240 student creators, 6 per campus, each with a college referral code, posting League clips, artist news and behind-the-scenes. They are paid ₹40 per <i>verified attendee</i>, not per sign-up. <b class="g">Why it works:</b> peer referrals cost ₹69 a head in CampusFest; paid creator posts cost ₹337, so we pay for arrivals only.</td><td class="n"><b>3,378</b><br><span class="o"><b>4,860</b></span></td><td>₹3.6L (₹107 a head) · 1 owner + 240 creators · weeks 3–13</td><td>Pilot 20 creators in week 3. KPIs: sign-ups per creator ≥ 4 a week, pass confirmed within 7 days ≥ 80%, cost per sign-up ≤ ₹75</td><td class="n"><span style="font: 800 22px 'Sora'">3.85</span></td></tr>
+        <tr><td class="k"><span style="font: 800 21px 'Sora'">#3</span> <b style="color:var(--ochre)">RUN LEAN</b><br>Prize Pool Challenge</td><td>Three open championships (bands, street dance crews, rap × beatbox cypher) with ₹8L in prizes to pull the city’s best crews and their followings. <b class="g">Why it works:</b> people who compete, or come for a team, are the most reliable arrivals (83–86% in CampusFest). But it is ₹722 a head, so only ₹5L is committed; ₹3L unlocks at 150 entries.</td><td class="n"><b>1,178</b><br><span class="o"><b>1,524</b></span></td><td>₹8.5L ceiling (₹722 a head) · 1 owner + judges · weeks 4–13</td><td>Count entries in the first 10 days. KPIs: entries per ₹1L of prize, colleges represented, supporters per act</td><td class="n"><span style="font: 800 22px 'Sora'">2.55</span></td></tr>
+        <tr><td class="k"><span style="font: 800 21px 'Sora'">#4</span> <b class="o">GATE</b><br>Demand-Backed Headliner</td><td>Students vote on the artist, then pre-register; we book only if 4,000 do by 22 Jan. The finale gives the wider city a reason to come and closes Day 3. <b class="g">Why gated:</b> broadcast sign-ups show up at 50%, which makes this our costliest attendee, and the fee is paid before anyone arrives.</td><td class="n"><b>3,050</b><br><span class="o"><b>4,576</b></span></td><td>₹25.0L (₹820 a head) · 1 owner + artist team · vote week 7, gate week 8</td><td>Run the vote for 10 days. KPIs: votes, voter-to-registration rate, pre-registrations per rupee of fee, Day 3 pass uptake</td><td class="n"><span style="font: 800 22px 'Sora'">2.30</span></td></tr>
+        <tr><td class="k"><span style="font: 800 21px 'Sora'">#5</span> <b style="color:var(--ochre)">RUN LEAN</b><br>Festival Carnival Experience</td><td>Gaming arcade, VR arena, racing simulators, food street, tech installations and brand zones, mostly vendor- or brand-funded. <b class="g">Why it works:</b> it adds few new people but fills Friday and Saturday, where the venue has room, and keeps them on campus longer.</td><td class="n"><b>850</b><br><span class="o"><b>1,188</b></span></td><td>₹4.0L (₹471 a head) · 1 owner + vendors · weeks 8–13</td><td>Pre-sell zones three weeks out. KPIs: share of zones vendor-funded ≥ 70%, zone visits, repeat visitors, Day 1–2 check-ins</td><td class="n"><span style="font: 800 22px 'Sora'">2.20</span></td></tr>
+        <tr class="tot"><td>Five bets</td><td>Plus host campus and on-spot entry (5,300 · 6,176 for ₹4.0L): base 18,713. Stretch 25,209 turn up; the venue admits 23,070.</td><td class="n">13,413<br><span class="o">19,033</span></td><td>₹50.1L (₹374 a head) · 7 owners · 13 weeks</td><td>Reviewed every Monday in the Growth Center (Slide 3)</td><td class="n"></td></tr>
+      </table>
+      <div class="cols" style="grid-template-columns: 1fr 1.06fr 1.02fr; flex: 1; min-height: 0;">
+        <div class="col">
+          <div class="pill s">Prioritisation framework</div>
+          <table style="font-size: 13.5px; table-layout: fixed;">
+            <tr><th style="width:21%">Bet</th><th>Attendees<br>30%</th><th>Evidence<br>25%</th><th>Cost a head<br>20%</th><th>Speed<br>15%</th><th>Low risk<br>10%</th><th style="width:10%">Score</th></tr>
+            <tr><td class="k">Talent League</td><td class="n"><span class="rb"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i></span></td><td class="n"><span class="rb"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i></span></td><td class="n"><span class="rb"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i></span></td><td class="n"><span class="rb"><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i></span></td><td class="n"><span class="rb"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i></span></td><td class="n"><b>4.40</b></td></tr>
+            <tr><td class="k">Creator Relay</td><td class="n"><span class="rb"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i></span></td><td class="n"><span class="rb"><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i></span></td><td class="n"><span class="rb"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i></span></td><td class="n"><span class="rb"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i></span></td><td class="n"><span class="rb"><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i></span></td><td class="n"><b>3.85</b></td></tr>
+            <tr><td class="k">Prize Pool</td><td class="n"><span class="rb"><i class="f"></i><i class="f"></i><i></i><i></i><i></i></span></td><td class="n"><span class="rb"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i></span></td><td class="n"><span class="rb"><i class="f"></i><i></i><i></i><i></i><i></i></span></td><td class="n"><span class="rb"><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i></span></td><td class="n"><span class="rb"><i class="f"></i><i class="f"></i><i class="f"></i><i></i><i></i></span></td><td class="n"><b>2.55</b></td></tr>
+            <tr><td class="k">Headliner</td><td class="n"><span class="rb"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i></span></td><td class="n"><span class="rb"><i class="f"></i><i class="f"></i><i></i><i></i><i></i></span></td><td class="n"><span class="rb"><i class="f"></i><i></i><i></i><i></i><i></i></span></td><td class="n"><span class="rb"><i class="f"></i><i class="f"></i><i></i><i></i><i></i></span></td><td class="n"><span class="rb"><i class="f"></i><i></i><i></i><i></i><i></i></span></td><td class="n"><b>2.30</b></td></tr>
+            <tr><td class="k">Carnival</td><td class="n"><span class="rb"><i class="f"></i><i></i><i></i><i></i><i></i></span></td><td class="n"><span class="rb"><i class="f"></i><i class="f"></i><i></i><i></i><i></i></span></td><td class="n"><span class="rb"><i class="f"></i><i class="f"></i><i></i><i></i><i></i></span></td><td class="n"><span class="rb"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i></span></td><td class="n"><span class="rb"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i><i></i></span></td><td class="n"><b>2.20</b></td></tr>
+          </table>
+          <p class="note">Score = 0.30 × attendees + 0.25 × evidence + 0.20 × cost a head + 0.15 × speed + 0.10 × low risk, each rated 1–5. Evidence = how directly CampusFest ’25 supports the show rate.</p>
+        </div>
+        <div class="col">
+          <div class="pill s">Our bets, made explicit</div>
+          <div class="calls">
+            <p><b class="g">Double down:</b> League + Relay bring 62% of the bets’ attendees for 25% of their budget. They feed each other: League clips are what creators post.</p>
+            <p><b style="color:var(--ochre)">Run lean:</b> Prize Pool commits ₹5L and earns the other ₹3L with entries; the Carnival runs on vendor and brand money.</p>
+            <p><b class="o">Gate:</b> the headliner’s ₹25L stays locked until 4,000 pre-register by 22 Jan. If it fails, League champions close the fest and the money moves to supporter passes and shuttles.</p>
+            <p><b style="color:var(--brick)">Reject:</b> blanket paid-social blasts (50% show, ₹274 a head); reminder emails as the show-up fix (no lift in the data); a ninth and tenth event (they split the same supporters); booking the artist before the vote.</p>
+            <p><b>Dependencies and overlap:</b> each attendee counts once, under the campaign that registered them, so the five add up to Slide 1. The headliner lifts every bet’s show rate and gets no credit for it, which is why it is gated, not cut.</p>
+          </div>
+        </div>
+        <div class="col">
+          <div class="pill s">13-week execution plan</div>
+          <div class="gantt">
+            <div></div><div class="h">1</div><div class="h">2</div><div class="h">3</div><div class="h">4</div><div class="h">5</div><div class="h">6</div><div class="h">7</div><div class="h">8</div><div class="h">9</div><div class="h">10</div><div class="h">11</div><div class="h">12</div><div class="h">13</div><div class="h">Fest</div>
+            <div class="l">League</div><div class="c"></div><div class="c on"></div><div class="c on"></div><div class="c on"></div><div class="c on"></div><div class="c on"></div><div class="c on"></div><div class="c on"></div><div class="c on"></div><div class="c on"></div><div class="c on"></div><div class="c on"></div><div class="c on"></div><div class="c fest"></div>
+            <div class="l">Relay</div><div class="c"></div><div class="c"></div><div class="c on"></div><div class="c on"></div><div class="c on"></div><div class="c on"></div><div class="c on"></div><div class="c on"></div><div class="c on"></div><div class="c on"></div><div class="c on"></div><div class="c on"></div><div class="c on"></div><div class="c fest"></div>
+            <div class="l">Prize Pool</div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c lean"></div><div class="c lean"></div><div class="c lean"></div><div class="c lean"></div><div class="c lean"></div><div class="c lean"></div><div class="c lean mark"></div><div class="c lean"></div><div class="c lean"></div><div class="c lean"></div><div class="c fest"></div>
+            <div class="l">Headliner</div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c gate"></div><div class="c gate mark"></div><div class="c gate"></div><div class="c gate"></div><div class="c gate"></div><div class="c gate"></div><div class="c gate"></div><div class="c fest"></div>
+            <div class="l">Carnival</div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c"></div><div class="c lean"></div><div class="c lean"></div><div class="c lean"></div><div class="c lean"></div><div class="c lean"></div><div class="c lean"></div><div class="c fest"></div>
+          </div>
+          <p class="note">Week 1 starts 30 Nov. Dashed outlines: the headliner go/no-go gate in week 8 (22 Jan) and the prize unlock in week 10 (5 Feb). Before the fest we review every Monday; during the three fest days we review daily and assign recovery tasks the same night.</p>
+          <p style="font: 700 14.5px 'Sora', sans-serif;">Spend split: ₹54.1L total</p>
+          <div class="spend"><div style="width:46.2%; background:#C77755">Headliner ₹25.0L</div><div style="width:16.6%; background:#426F5B">League ₹9.0L</div><div style="width:15.7%; background:#8A6520">Prize ₹8.5L</div><div style="width:7.4%; background:#6E8F7E">₹4.0L</div><div style="width:7.4%; background:#55605B">₹4.0L</div><div style="width:6.7%; background:#26332F">₹3.6L</div></div>
+          <p class="note">Carnival ₹4.0L · host campus and always-on ₹4.0L · Relay ₹3.6L. 46% of the spend sits behind the week-8 gate: if it fails, ₹23L (fee and arena) is never spent.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ SLIDE 3 ============ -->
+<section class="page">
+  <aside class="rail">
+    <div class="logo"><b>OORU</b><span>BENGALURU ’27</span></div>
+    <h3>Table of<br>contents</h3>
+    <div class="rnav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/></svg>How High Can We Aim?</div>
+    <div class="rnav"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M12 3v18M7 21h10M5 7h14M5 7l-3 7a3.5 3.5 0 0 0 6 0zM19 7l-3 7a3.5 3.5 0 0 0 6 0z"/></svg>Where to Bet?</div>
+    <div class="rnav on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M4 16a8 8 0 1 1 16 0M12 16l4-6"/></svg>What’s Working?</div>
+    <div class="rnav on" style="background:none; color:#fff"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="4" y="4" width="7" height="7" rx="1"/><rect x="13" y="4" width="7" height="7" rx="1"/><rect x="4" y="13" width="7" height="7" rx="1"/><rect x="13" y="13" width="7" height="7" rx="1"/></svg>Growth Center</div>
+    <div class="who">Kartik Kaushal<span>Challenge A<br>Attendee growth</span></div>
+  </aside>
+  <div class="main">
+    <div class="band"><h1>“Registrations are a promise: we steer on who confirms, who arrives and what each costs”</h1><span class="q">How will we know what’s working?</span></div>
+    <div class="body">
+      <div class="pill">For each bet: the signal, the threshold, the move</div>
+      <table>
+        <tr><th style="width:10%">Bet</th><th style="width:16%">Critical variable · biggest risk</th><th style="width:15%">Early signal (leading indicator)</th><th class="sc" style="width:15%">▲ Scale if</th><th class="ch" style="width:15%">◆ Change if</th><th class="st" style="width:15%">■ Stop if</th><th style="width:14%">Then we…</th></tr>
+        <tr><td class="k">Talent League</td><td>Supporters per qualifying act. <b>Risk:</b> performers come, crowds don’t.</td><td>Campuses with 25+ entries by week 4; supporters registered per act after the first qualifier</td><td class="sc">25+ campuses and 8+ supporters per act → add 4 hub campuses (towards 55)</td><td class="ch">15–24 campuses or 4–7 per act → add crew passes, drop the weakest art forms</td><td class="st">Under 15 campuses by week 5 → 6 hubs and online only, move ₹3L to the Relay</td><td>Move owners each week to the campuses that are filling fastest</td></tr>
+        <tr><td class="k">Creator Relay</td><td>Verified attendees per creator, not sign-ups. <b>Risk:</b> sign-ups that never travel.</td><td>Pass confirmed within 7 days of sign-up; 4+ sign-ups per creator a week</td><td class="sc">Confirm rate 80%+ at ₹75 or less per sign-up → 2 more creators per top campus</td><td class="ch">Confirm 60–79% → confirm-or-release passes, shuttles for campuses beyond 20 km</td><td class="st">Campus still under 60% after the fix → pause it and drop idle creators</td><td>Shift creators and bounty budget towards campuses whose sign-ups arrive</td></tr>
+        <tr><td class="k">Prize Pool</td><td>Entries and supporters per ₹1L of prize. <b>Risk:</b> a bigger prize, the same turnout.</td><td>Entries in the first 10 days; colleges represented</td><td class="sc">150+ entries by 5 Feb → unlock the extra ₹3L</td><td class="ch">100–149 entries → hold at ₹5L, back the best-converting championship</td><td class="st">Under 100 → fold the weakest championship into the League</td><td>Return unlocked money to League supporter passes</td></tr>
+        <tr><td class="k">Headliner</td><td>Pre-registrations per rupee of fee. <b>Risk:</b> ₹18L fee committed before demand is proven.</td><td>Votes, and the share of voters who register, in the first 10 days</td><td class="sc">4,000+ pre-registrations by 22 Jan → book the voted artist, pay half the fee</td><td class="ch">2,500–3,999 → book an ₹8L act and bank ₹10L</td><td class="st">Under 2,500 → no outside act; League champions close the fest</td><td>Release the gated budget to the League and to shuttles</td></tr>
+        <tr><td class="k">Carnival</td><td>Share of zones vendor-funded; Day 1–2 check-ins. <b>Risk:</b> paying for empty zones.</td><td>Zones pre-sold three weeks out; zones picked at registration</td><td class="sc">70%+ pre-sold and Day 1 under 85% full → add 2 zones</td><td class="ch">40–69% pre-sold → keep the 5 most-picked zones</td><td class="st">Under 40% two weeks out → food street and arcade only</td><td>Redeploy the ₹2.2L of anchor attractions</td></tr>
+        <tr><td class="k">Show-up, fest-wide</td><td>Confirmation rate and day capacity. <b>Risk:</b> registrations that never become arrivals, or an unsafe crowd.</td><td>Confirm rate by campus; forecast check-ins against each day’s cap</td><td class="sc">Confirm rate 85%+ and a day forecast under 85% of cap → release more passes for that day</td><td class="ch">Confirm rate under 75% a week out → every pass becomes confirm-or-release</td><td class="st">Day forecast above 95% of cap → close that day’s passes, open a waitlist</td><td>Day 1 arrivals under 80% of plan → recovery task that night</td></tr>
+      </table>
+      <p class="note" style="text-align:center">Relay: ₹75 a sign-up is its all-in budget (₹3.6L ÷ 4,840 sign-ups); the ₹40 bounty per verified attendee is one part of that. Thresholds and the reasoning behind each number are in the calculation workbook.</p>
+      <div class="cols" style="grid-template-columns: .92fr .8fr 1.7fr; flex: 1; min-height: 0;">
+        <div class="col">
+          <div class="pill s">Campaign-wide leading indicators</div>
+          <ul>
+            <li><b>Forecast against target:</b> actual attendees + remaining registrants × show rate ≥ 100% of 18,713; below 95% for two reviews means re-plan.</li>
+            <li><b>Registration pace:</b> registrations ÷ the plan curve (its shape learned from CampusFest registration timing); under 85% is a change signal.</li>
+            <li><b>Confirmation rate:</b> ≥ 75% a week out. In CampusFest only confirmed passes turned up.</li>
+            <li><b>Arrivals against plan:</b> verified attendees ÷ those expected by now; under 80% triggers a recovery task.</li>
+            <li><b>Cost per actual attendee:</b> projected within 10% of plan for every campaign.</li>
+            <li><b>Capacity:</b> each day’s forecast check-ins at or under 95% of its cap.</li>
+          </ul>
+          <p class="note">Leading indicators move weeks before attendance does. Reviewed every Monday, then daily during the fest.</p>
+        </div>
+        <div class="col">
+          <div class="pill s">Operating loop</div>
+          <div class="loop">
+            <div class="d">1</div><p><b>Measure:</b> the dashboard recomputes the funnel, pace, cost and capacity from live data, as of any date.</p>
+            <div class="d">2</div><p><b>Diagnose:</b> the AI analyst finds where the gap sits and labels evidence against assumption.</p>
+            <div class="d">3</div><p><b>Decide:</b> thresholds return scale, change or stop for every campaign.</p>
+            <div class="d">4</div><p><b>Execute:</b> tasks with an owner and a deadline; the analyst proposes, a person confirms.</p>
+            <div class="d">5</div><p><b>Learn:</b> an audit trail of changes; show rates re-fit from arrivals.</p>
+          </div>
+        </div>
+        <div class="col">
+          <div class="pill s">Growth Center: dashboard + AI Growth Analyst</div>
+          <div class="cols" style="grid-template-columns: 1.32fr 1fr; gap: 14px;">
+            <div>
+              <div class="shot"><img src="assets/app_decisions.png" alt="The Growth Center’s Scale / change / stop page"></div>
+              <p class="note" style="margin-top:4px">Real app output on the simulated data, end of Day 1: the Scale / change / stop page.</p>
+            </div>
+            <div class="col" style="gap: 7px;">
+              <p><b>Day 1 read-out (simulated):</b> League <b class="g">Scale</b> (registrations 108% of pace, arrivals 103%) · Headliner <b class="g">Scale</b> (107%, 97%) · Creator Relay <b style="color:var(--ochre)">Change</b> (sign-ups 106%, arrivals 66%) · Prize Pool <b style="color:var(--ochre)">Change</b> (76% of pace, 121 entries) · Carnival and host campus Hold. Forecast 18,091 against 18,713.</p>
+              <p><b>Dashboard:</b> funnel, targets against actuals, registration and arrival pace, cost per attendee, capacity by day, base and stretch forecast, tasks; all recomputed when data changes.</p>
+              <p><b>AI Growth Analyst (Gemini, server-side):</b> answers from live data through 12 tools. It traced the Relay gap to North and East campuses arriving at about 30% of plan, said the data cannot show why, and proposed a recovery task that became real only when a person confirmed it.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+</body>
+</html>
