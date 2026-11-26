@@ -61,7 +61,13 @@ npm start            # serves the app and API on http://localhost:8787
 
 Other commands: `npm test` (end-to-end checks against a running server; add `-- --chat` to include the analyst workflow), `npm run reset` (restore the simulated starting state), `npm run dev` + `npm run dev:web` (API with reload, Vite dev server).
 
-**Deploying.** It is one Node process that serves both the API and the built front end, so any host that runs Node works (Render, Railway, Fly, a VM). Point `DATA_DIR` at a persistent disk so the SQLite file survives restarts. It has not been deployed by me; see Known limitations.
+**Deploying.** The app is one long-running Node process that serves the API and the built front end, with a SQLite file on disk. That rules out static and serverless hosts: on Vercel only the front end is built, so every `/api` call returns 404. Use a host that runs a Node web service.
+
+*Render (blueprint included).* The repository has a `render.yaml`. In Render choose New → Blueprint, pick this repository, and enter `GEMINI_API_KEY` when asked. Build command `npm install --include=dev && npm run build`, start command `npm start`, health check `/api/health`, Node 24 (`.node-version`). A cold start seeds the database in under a second.
+
+*What to expect on a free plan.* A free instance sleeps when idle and its disk is not kept, so the data returns to the simulated starting state when it wakes or redeploys. Changes persist for as long as the instance stays up. For data that survives restarts, attach a persistent disk and set `DATA_DIR` to its mount path.
+
+*Public exposure.* There is no login, so anyone with the link can edit data or press Reset. The analyst is rate-limited (25 questions per visitor and 150 in total per 10 minutes; `CHAT_LIMIT_PER_VISITOR`, `CHAT_LIMIT_TOTAL`) to protect the API key’s quota.
 
 ---
 

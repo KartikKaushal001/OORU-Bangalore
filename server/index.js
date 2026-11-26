@@ -14,7 +14,20 @@ if (process.argv.includes('--reset-only')) { ensureSeeded(); resetApp(); console
 const seeded = ensureSeeded();
 
 const app = express();
+app.set('trust proxy', 1); // behind a host's proxy the visitor's address arrives in X-Forwarded-For
 app.use(express.json({ limit: '1mb' }));
+
+// The analyst calls a paid-for API with the owner's key, so a public deployment limits how often it can be asked.
+const chatHits = new Map();
+const CHAT_WINDOW_MS = 10 * 60 * 1000, CHAT_PER_VISITOR = Number(process.env.CHAT_LIMIT_PER_VISITOR || 25), CHAT_TOTAL = Number(process.env.CHAT_LIMIT_TOTAL || 150);
+function chatAllowed(ip) {
+  const now = Date.now();
+  for (const [k, list] of chatHits) { const keep = list.filter(t => now - t < CHAT_WINDOW_MS); if (keep.length) chatHits.set(k, keep); else chatHits.delete(k); }
+  const mine = chatHits.get(ip) || [], total = [...chatHits.values()].reduce((n, l) => n + l.length, 0);
+  if (mine.length >= CHAT_PER_VISITOR || total >= CHAT_TOTAL) return false;
+  chatHits.set(ip, [...mine, now]);
+  return true;
+}
 
 const num = (v, d = 0) => (v === '' || v == null || !Number.isFinite(Number(v)) ? d : Number(v));
 const int = (v, d = 0) => Math.round(num(v, d));
@@ -307,6 +320,7 @@ app.get('/api/historical', wrap((req, res) => {
 app.get('/api/chat', wrap((req, res) => res.json({ messages: AI.chatHistory(), ai: AI.aiStatus() })));
 app.post('/api/chat', wrap(async (req, res) => {
   if (!String(req.body?.message || '').trim()) return bad(res, 'Type a question first.');
+  if (!chatAllowed(req.ip || 'unknown')) return bad(res, 'The analyst has answered a lot of questions in the last few minutes. Please try again shortly.', 429);
   const msg = await AI.chat(req.body.message);
   res.json({ message: msg, state: state() });
 }));

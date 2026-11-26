@@ -1,0 +1,15 @@
+# Render blueprint for the OORU '27 Growth Center (Kartik Kaushal).
+# One Node web service that serves both the API and the built front end.
+services:
+  - type: web
+    name: ooru-growth-center
+    runtime: node
+    plan: free
+    buildCommand: npm install --include=dev && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 24
+      - key: GEMINI_API_KEY
+        sync: false   # entered in the Render dashboard, never stored in the repository
