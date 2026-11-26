@@ -50,16 +50,36 @@ export function loadHistorical() {
     CREATE INDEX IF NOT EXISTS idx_hchk_person ON hist_checkins(person_id);
     CREATE INDEX IF NOT EXISTS idx_hreg_person ON hist_registrations(person_id);
     CREATE INDEX IF NOT EXISTS idx_hli_person ON hist_lead_interactions(person_id);
+  `);
+  indexHistorical();
+}
+
+// Lookup indexes, de-duplicated copies and views for the original dataset. The raw hist_* tables stay exactly as supplied;
+// the *_dedup tables hold one row per source ID (import retries removed) so the views over them answer in milliseconds.
+// Without this the benchmark took ~25 seconds. Safe to run on every start.
+export function indexHistorical() {
+  db.exec(`
+    DROP INDEX IF EXISTS idx_hpeople_type;
+    CREATE INDEX IF NOT EXISTS idx_hpeople_id ON hist_people(person_id);
+    CREATE INDEX IF NOT EXISTS idx_hreg_id ON hist_registrations(registration_id);
     DROP VIEW IF EXISTS v_hist_campaign_daily; DROP VIEW IF EXISTS v_hist_registration_history; DROP VIEW IF EXISTS v_hist_checkins;
     DROP VIEW IF EXISTS v_hist_registration_latest; DROP VIEW IF EXISTS v_hist_verified_external_visits;
-    CREATE VIEW v_hist_campaign_daily AS SELECT * FROM hist_campaign_daily WHERE rowid IN (SELECT MIN(rowid) FROM hist_campaign_daily GROUP BY activity_id);
-    CREATE VIEW v_hist_registration_history AS SELECT * FROM hist_registration_history WHERE rowid IN (SELECT MIN(rowid) FROM hist_registration_history GROUP BY history_id);
-    CREATE VIEW v_hist_checkins AS SELECT * FROM hist_checkins WHERE rowid IN (SELECT MIN(rowid) FROM hist_checkins GROUP BY event_id);
-    CREATE VIEW v_hist_registration_latest AS SELECT h.* FROM v_hist_registration_history h
-      WHERE h.history_id = (SELECT h2.history_id FROM hist_registration_history h2 WHERE h2.registration_id = h.registration_id
+    DROP TABLE IF EXISTS hist_campaign_daily_dedup; DROP TABLE IF EXISTS hist_registration_history_dedup; DROP TABLE IF EXISTS hist_checkins_dedup;
+    CREATE TABLE hist_campaign_daily_dedup AS SELECT * FROM hist_campaign_daily WHERE rowid IN (SELECT MIN(rowid) FROM hist_campaign_daily GROUP BY activity_id);
+    CREATE TABLE hist_registration_history_dedup AS SELECT * FROM hist_registration_history WHERE rowid IN (SELECT MIN(rowid) FROM hist_registration_history GROUP BY history_id);
+    CREATE TABLE hist_checkins_dedup AS SELECT * FROM hist_checkins WHERE rowid IN (SELECT MIN(rowid) FROM hist_checkins GROUP BY event_id);
+    CREATE INDEX idx_hrhd_reg ON hist_registration_history_dedup(registration_id, effective_at);
+    CREATE INDEX idx_hchkd_person ON hist_checkins_dedup(person_id);
+    CREATE INDEX idx_hchkd_time ON hist_checkins_dedup(occurred_at);
+    CREATE VIEW v_hist_campaign_daily AS SELECT * FROM hist_campaign_daily_dedup;
+    CREATE VIEW v_hist_registration_history AS SELECT * FROM hist_registration_history_dedup;
+    CREATE VIEW v_hist_checkins AS SELECT * FROM hist_checkins_dedup;
+    CREATE VIEW v_hist_registration_latest AS SELECT h.* FROM hist_registration_history_dedup h
+      WHERE h.history_id = (SELECT h2.history_id FROM hist_registration_history_dedup h2 WHERE h2.registration_id = h.registration_id
                             ORDER BY h2.effective_at DESC, h2.history_id DESC LIMIT 1);
-    CREATE VIEW v_hist_verified_external_visits AS SELECT c.* FROM v_hist_checkins c JOIN hist_people p ON p.person_id = c.person_id
-      WHERE c.result = 'admitted' AND c.verification = 'verified' AND p.person_type = 'external';
+    CREATE VIEW v_hist_verified_external_visits AS SELECT c.* FROM hist_checkins_dedup c
+      WHERE c.result = 'admitted' AND c.verification = 'verified'
+        AND c.person_id IN (SELECT person_id FROM hist_people WHERE person_type = 'external');
   `);
 }
 
@@ -293,7 +313,7 @@ export function resetApp() {
 export function ensureSeeded() {
   db.exec(SCHEMA);
   const hasHist = get("SELECT name FROM sqlite_master WHERE type='table' AND name='hist_checkins'");
-  if (!hasHist) tx(() => loadHistorical());
+  if (!hasHist) tx(() => loadHistorical()); else indexHistorical();
   const hasCampaigns = get('SELECT COUNT(*) AS n FROM campaigns').n;
   if (!hasCampaigns && !get("SELECT value FROM settings WHERE key='seeded_at'")) tx(() => seedSimulation());
   return { hist: all('SELECT COUNT(*) AS n FROM hist_registrations')[0].n, perf: get('SELECT COUNT(*) AS n FROM performance').n };
