@@ -30,7 +30,9 @@ const CAMP_KEYS = ['id', 'code', 'name', 'type', 'owner_name', 'status', 'decisi
 // Unambiguous cost names for the model: "to date" (partial during the festival) versus projected versus planned.
 function costLabels(c, fc) {
   const { cpa, cpr, plan_cpa, ...rest } = c;
-  return { ...rest, cost_per_registration: cpr, cost_per_attendee_to_date: cpa, projected_cost_per_attendee: round(fc?.projected_cpa), planned_cost_per_attendee: plan_cpa, forecast_final_attendees: fc?.forecast };
+  // Amounts are also given in lakh so the model never has to regroup digits itself (2,00,000 is 2.0 lakh, not 2,000,000).
+  const lakh = v => (typeof v === 'number' ? Math.round(v / 1000) / 100 : undefined);
+  return { ...rest, budget_lakh: lakh(c.budget), spend_lakh: lakh(c.spend), cost_per_registration: cpr, cost_per_attendee_to_date: cpa, projected_cost_per_attendee: round(fc?.projected_cpa), planned_cost_per_attendee: plan_cpa, forecast_final_attendees: fc?.forecast };
 }
 
 export function diagnose(campaignRef, asOf) {
@@ -97,7 +99,8 @@ export function execTool(name, args = {}) {
   switch (name) {
     case 'get_overview': {
       const o = A.overview(asOf);
-      return { ...Object.fromEntries(Object.entries(o).map(([k, v]) => [k, round(v)])), forecast_base: mapRound(o.forecast_base), forecast_stretch: mapRound(o.forecast_stretch),
+      return { ...Object.fromEntries(Object.entries(o).map(([k, v]) => [k, round(v)])), budget_lakh: Math.round(o.budget / 1000) / 100, spend_lakh: Math.round(o.spend / 1000) / 100,
+        forecast_base: mapRound(o.forecast_base), forecast_stretch: mapRound(o.forecast_stretch),
         notes: ['reach_summed adds campaign reach and can count a person twice; reach_unique_est applies the dedup factor (assumption).',
           'show_pace = actual attendees / attendees expected by the as-of day at plan show rates.', o.phase === 'pre' ? 'Festival not started: attended is 0 by definition.' : ''] };
     }
