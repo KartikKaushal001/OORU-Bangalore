@@ -8,7 +8,7 @@ import * as A from './analytics.js';
 const KEY = () => process.env.GEMINI_API_KEY || process.env.GOOGLE_API_KEY || '';
 // Model chain: the first healthy model answers. A model that errors or times out is skipped for five minutes,
 // so a provider-side overload on one model does not take the analyst offline.
-const MODELS = () => [process.env.GEMINI_MODEL, 'gemini-flash-latest', 'gemini-3.8-flash', 'gemini-flash-lite-latest', 'gemini-3.5-flash-lite']
+const MODELS = () => [process.env.GEMINI_MODEL, 'gemini-flash-latest', 'gemini-2.5-flash', 'gemini-flash-lite-latest', 'gemini-2.5-flash-lite']
   .filter(Boolean).filter((v, i, a) => a.indexOf(v) === i);
 const cooling = new Map();
 let lastGood = null, lastGoodAt = 0;

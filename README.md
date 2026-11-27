@@ -197,15 +197,15 @@ Not found, and therefore assumed: district-level enrolment and youth population,
 
 | Tool | Use | Plan |
 |---|---|---|
-| Claude Code (Anthropic) | Pair-built the code, analysis, slides and documents with me | [Kartik to confirm plan] |
+| Claude Code (Anthropic) | Pair-built the code, analysis, slides and documents with me | Claude Pro / Max |
 | Node.js 24, Express 4 | API server | Open source |
 | `node:sqlite` | Storage | Built into Node |
 | React 18, Vite 6 | Front end | Open source |
-| Google Gemini API | The analyst’s language model, via a server-side call | [Kartik to confirm; behaves like the free tier] |
+| Google Gemini API | The analyst’s language model, via a server-side call | Google AI Studio (Free tier) |
 | Python, pandas, openpyxl | Dataset analysis, the calculation workbook | Open source |
 | Headless Chrome | PDF export of the slides | Free |
 
-No templates or third-party UI kits were used; the charts are hand-written SVG. What I verified myself: the historical figures (independently in pandas and in the app’s SQL), the plan reconciliation (workbook recalculated in Excel with zero formula errors), persistence and recalculation (`npm test`, 25 checks, which also recompute every campaign metric and the forecast formula independently from the database and compare them with what the app shows), and the insight-to-action workflow in the browser.
+No templates or third-party UI kits were used; the charts are hand-written SVG. What I verified myself: the historical figures (independently in pandas and in the app’s SQL), the plan reconciliation (workbook recalculated in Excel with zero formula errors), persistence and recalculation (`npm test`, 26 checks, which also recompute every campaign metric and the forecast formula independently from the database and compare them with what the app shows), and the insight-to-action workflow in the browser.
 
 ---
 

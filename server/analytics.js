@@ -327,7 +327,7 @@ export function historical(asOfDate) {
 export function provenance() {
   const perf = all('SELECT data_source, COUNT(*) n FROM performance GROUP BY data_source');
   return {
-    original: { label: 'Original historical data — CampusFest 2025 (read-only)', tables: all("SELECT name FROM sqlite_master WHERE type='table' AND name LIKE 'hist_%' ORDER BY name").map(t => ({ name: t.name, rows: get(`SELECT COUNT(*) n FROM ${t.name}`).n })) },
+    original: { label: 'Original historical data — CampusFest 2025 (read-only)', tables: all("SELECT name FROM sqlite_master WHERE type='table' AND name LIKE 'hist_%' AND name NOT LIKE '%_dedup' ORDER BY name").map(t => ({ name: t.name, rows: get(`SELECT COUNT(*) n FROM ${t.name}`).n })) },
     performance: perf, campaigns: all('SELECT data_source, COUNT(*) n FROM campaigns GROUP BY data_source'), tasks: all('SELECT origin, COUNT(*) n FROM tasks GROUP BY origin'),
   };
 }

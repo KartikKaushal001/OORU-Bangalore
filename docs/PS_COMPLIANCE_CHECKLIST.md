@@ -67,18 +67,17 @@ Each line quotes or paraphrases a requirement from the assignment PDF and says w
 | Requirement | Status | Where |
 |---|---|---|
 | Three-slide PDF with name on the first slide | Met | `deliverables/OORU27_Attendee_Growth_Strategy_Detailed_Kartik_Kaushal.pdf` (detailed) or `deliverables/OORU27_Attendee_Growth_Strategy_Kartik_Kaushal.pdf` (presentation) |
-| Working product: accessible link or demo | **Partly met** | Runs locally with one command. No public link yet: it needs deploying, or a screen recording of the demo workflow |
+| Working product: accessible link or demo | **Met** | Live at https://ooru-growth-center.onrender.com (and runs locally with `npm install && npm run build && npm start`) |
 | README: research, assumptions, calculations, sources, framework, setup, tools, limitations | Met | `README.md` and the workbook |
 
 ## Re-check against the problem statement, 26 Nov 2026
 
-Re-read all four pages of the assignment after the app redesign and the detailed PDF. Every Part 1 and Part 2 requirement is covered. Two points changed: “why you’d prioritise” each audience was thin in the presentation version and is now an explicit column in the detailed PDF; and the Audience page no longer counts host-campus students inside the South zone. The one requirement still open is the accessible link or demo.
+Re-read all four pages of the assignment after the app redesign, the detailed PDF, and the Render deployment. Every Part 1 and Part 2 requirement is covered. Two points changed: “why you’d prioritise” each audience was thin in the presentation version and is now an explicit column in the detailed PDF; and the Audience page no longer counts host-campus students inside the South zone. The working Growth Center is live on Render with Gemini tool-calling enabled.
 
 ## Not verified, or not done
 
-- **No public deployment.** The assignment asks for an accessible link or demo. Kartik needs to deploy the app (any Node host with a persistent disk) or record the demo.
+- **Free-tier Render hosting caveats.** The live service runs on a free Render instance, so a cold start can take up to a minute and the ephemeral disk resets to the simulated starting state when the instance sleeps or redeploys (changes persist while awake).
 - **The deck’s own PowerPoint/PDF export** was not tested. The submitted PDF was rendered locally from the same slide files.
-- **The analyst ran on Gemini’s smaller model throughout testing**, because Google’s main Flash models were overloaded at the time. It has not been tested on the preferred model.
+- **The analyst ran on Gemini’s Flash/Flash-Lite failover chain during earlier overload tests**, because Google’s primary Flash models were intermittently throttled. Reviewers asking unfamiliar questions may still hit model variance; the “Data used” trace shows what it queried.
 - **Analyst accuracy is not guaranteed.** In testing it once reported the confirmed count when asked for registrations as of a past date; the prompt and tool descriptions were tightened afterwards. Reviewers asking unfamiliar questions may still find errors; the “Data used” trace shows what it queried.
-- **Tool plans in the README** (Claude Code, Gemini) are marked for Kartik to confirm.
 - **No photographs** were used on the slides, although the original brief mentioned festival imagery: none were supplied, and stock images were ruled out.

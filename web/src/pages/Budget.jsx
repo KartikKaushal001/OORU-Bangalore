@@ -5,10 +5,24 @@ export default function Budget({ data, ask }) {
   const { overview: o, campaigns, forecast } = data;
   const fc = Object.fromEntries(forecast.base.campaigns.map(r => [r.id, r]));
   const [extra, setExtra] = useState(100000);
-  const rows = campaigns.map(c => ({ ...c, forecast: fc[c.id]?.forecast, proj_cpa: fc[c.id]?.projected_cpa }));
+  const rows = campaigns.map(c => {
+    const fcRow = fc[c.id];
+    const forecastAtt = fcRow?.forecast;
+    const ceiling = c.stretch_attendees || c.target_attendees || 0;
+    const headroom = ceiling > 0 ? Math.max(0, ceiling - (forecastAtt || 0)) : null;
+    return { ...c, forecast: forecastAtt, proj_cpa: fcRow?.projected_cpa, headroom };
+  });
   const maxCpa = Math.max(...rows.map(r => r.proj_cpa || 0), 1);
   const live = o.phase !== 'pre';
   const T = k => rows.reduce((s, r) => s + (r[k] || 0), 0);
+  const allocRows = [...rows]
+    .filter(r => r.proj_cpa && r.status === 'active')
+    .map(r => {
+      const linearGain = extra / r.proj_cpa;
+      const cappedGain = r.headroom != null ? Math.min(linearGain, r.headroom) : linearGain;
+      return { ...r, linearGain, cappedGain, isCapped: r.headroom != null && linearGain > r.headroom };
+    })
+    .sort((a, b) => b.cappedGain - a.cappedGain || a.proj_cpa - b.proj_cpa);
   return (
     <div className="stack">
       <div className="grid g4">
@@ -55,12 +69,13 @@ export default function Budget({ data, ask }) {
             <span style={{ fontSize: 13 }}>If we had an extra</span>
             <select value={extra} onChange={e => setExtra(Number(e.target.value))} style={{ width: 120 }}>{[50000, 100000, 200000, 500000].map(v => <option key={v} value={v}>{inr(v)}</option>)}</select>
           </div>
-          <DataTable rows={[...rows].filter(r => r.proj_cpa && r.status === 'active').sort((a, b) => a.proj_cpa - b.proj_cpa)} cols={[
-            { key: 'name', label: 'Campaign' },
+          <DataTable rows={allocRows} cols={[
+            { key: 'name', label: 'Campaign', render: r => <><b>{r.name}</b>{r.code === 'BASE' && <div className="muted" style={{ fontSize: 12 }}>Host campus baseline · near saturation</div>}</> },
             { key: 'proj_cpa', label: 'Cost / attendee', right: true, render: r => inr(r.proj_cpa) },
-            { key: 'gain', label: 'Est. extra attendees', right: true, sort: r => -r.proj_cpa, render: r => <b>+{n(extra / r.proj_cpa)}</b> },
+            { key: 'headroom', label: 'Stretch headroom', right: true, render: r => (r.headroom == null ? '–' : n(r.headroom)) },
+            { key: 'cappedGain', label: 'Est. extra attendees', right: true, render: r => <><b>+{n(r.cappedGain)}</b>{r.isCapped && <div className="muted" style={{ fontSize: 11.5 }}>capped at headroom (linear +{n(r.linearGain)})</div>}</> },
           ]} />
-          <div className="note" style={{ marginTop: 10 }}><Tag kind="assume" /> Assumes each campaign keeps converting at its current average cost. Real returns fall as a campaign saturates its audience, and extra attendees only count if the day still has venue capacity.</div>
+          <div className="note" style={{ marginTop: 10 }}><Tag kind="assume" /> Assumes each campaign keeps converting at its current average cost, capped by remaining headroom to its stretch target. Real returns fall as a campaign saturates its audience, and extra attendees only count if the day still has venue capacity.</div>
         </Card>
       </div>
     </div>

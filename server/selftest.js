@@ -81,6 +81,8 @@ check('Forecast never exceeds venue capacity', s.forecast.stretch.days.every(d =
   check('Overdue task count matches the database', s.tasks.filter(t => t.overdue).length === od, String(od));
   const planTotal = s.campaigns.reduce((t, c) => t + c.target_attendees, 0);
   check('Campaign targets add up to the plan total on the slides', o.phase !== 'live' || planTotal === 18713 || s.provenance.campaigns.some(x => x.data_source === 'user'), String(planTotal));
+  const origRows = s.provenance.original.tables.reduce((t, x) => t + x.rows, 0);
+  check('Original dataset provenance reports 11 tables and 28,063 rows', s.provenance.original.tables.length === 11 && origRows === 28063, `${s.provenance.original.tables.length} tables, ${origRows} rows`);
   db.close();
 }
 
