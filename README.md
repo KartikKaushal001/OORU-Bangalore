@@ -10,7 +10,7 @@ A working command center for a college-festival growth team whose one job is to 
 | Three-slide strategy (PDF), detailed version | `deliverables/OORU27_Attendee_Growth_Strategy_Detailed_Kartik_Kaushal.pdf` — dense layout with a contents rail, the audience table with “why prioritise”, stress tests, the plan and a real app screenshot |
 | Three-slide strategy (PDF), presentation version | `deliverables/OORU27_Attendee_Growth_Strategy_Kartik_Kaushal.pdf` — the same strategy and numbers at larger type. Submit one of the two |
 | Editable presentation | `deliverables/OORU27_Attendee_Growth_Strategy_Kartik_Kaushal.pptx` (native shapes and text boxes; uses the Inter and Sora typefaces). Also the Slides deck (link in the hand-over note). Build sources: `deliverables/slides-source/` |
-| Working product | This repository. `npm install && npm run build && npm start`, then http://localhost:8787 |
+| Working product | Live at https://ooru-growth-center.onrender.com (free Render instance: the first load can take up to a minute). To run it locally: `npm install && npm run build && npm start`, then http://localhost:8787 |
 | Calculations and assumptions | `deliverables/OORU27_Calculations_and_Assumptions_Kartik_Kaushal.xlsx` (live formulas) |
 | Demo workflow | `docs/DEMO_WORKFLOW.md` |
 | Compliance checklist against the problem statement | `docs/PS_COMPLIANCE_CHECKLIST.md` |
@@ -212,7 +212,7 @@ No templates or third-party UI kits were used; the charts are hand-written SVG. 
 ## 9. Known limitations
 
 - **Simulated live data.** OORU ’27 has not happened. The live campaign is a simulation built to exercise the product, including a deliberate problem (Creator Relay registrations that do not turn into arrivals from far campuses).
-- **Not deployed.** The app runs locally. It needs a host with a persistent disk; I have not provisioned one.
+- **Hosted on a free plan.** The live site runs on a free Render instance, which sleeps when idle and does not keep its disk. Data returns to the simulated starting state when it wakes or redeploys; changes persist only while it stays up. A persistent disk would fix this.
 - **No login.** Anyone who can open the app can edit it. A real deployment needs authentication and per-user audit entries.
 - **Aggregate data model.** The live campaign stores daily counts by campaign, college, segment and creator, not individual passes. Uniqueness depends on the gate system de-duplicating before logging, and questions about one person’s journey cannot be answered.
 - **Last-touch attribution.** A headliner’s effect on other campaigns’ registrants is not credited to it, so campaign-level cost per attendee is an estimate.
